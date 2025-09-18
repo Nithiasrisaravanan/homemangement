@@ -1,0 +1,112 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home - Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .auth-heading {
+            color: #183b56;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 1.5rem;
+        }
+        .btn-auth {
+            background-color: #183b56;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .alternate-action {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6c757d;
+        }
+        .alternate-action a {
+            color: #183b56;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <h1 class="auth-heading">Welcome Back!</h1>
+            <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" class="form-control" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-auth">Login</button>
+            </form>
+            <div class="alternate-action">
+                Don't have an account? <a href="signup.html">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('errorMessage');
+
+            errorDiv.textContent = '';
+            errorDiv.classList.add('d-none');
+
+            if (!email || !password) {
+                return showError('Please fill in all fields');
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email);
+
+            if (!user) {
+                return showError('Email address not registered');
+            }
+
+            if (user.password !== password) {
+                return showError('Incorrect password');
+            }
+
+            sessionStorage.setItem('loggedIn', 'true');
+            sessionStorage.setItem('userEmail', email);
+            window.location.href = 'home1.html';
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('d-none');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Home Dashboard</title>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        color: #343a40;
+      }
+
+      .navbar {
+        background-color: #ffffff;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        padding: 1rem 1.5rem;
+      }
+
+      .navbar .nav-link {
+        color: #183b56;
+        font-weight: 600;
+        margin-right: 1rem;
+      }
+
+      .navbar .nav-link:hover {
+        color: #007bff;
+      }
+
+      .navbar-brand img {
+        height: 60px;
+        width: auto;
+      }
+
+      .section-heading {
+        font-size: 36px;
+        font-weight: 700;
+        text-align: center;
+        margin: 80px 0 40px;
+        color: #183b56;
+      }
+
+      .device-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .device-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .device-card img {
+        width: 100%;
+        height: 163px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .device-card h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 15px 0;
+      }
+
+      .device-card .btn {
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 16px;
+        margin: 0 10px;
+      }
+
+      .about-us {
+        padding: 60px 20px;
+      }
+
+      .team-member {
+        text-align: center;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+      }
+
+      .team-member img {
+        height: 190px;
+        width: 150px;
+        object-fit: cover;
+        border-radius: 30px;
+        margin-bottom: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .section-heading {
+          font-size: 28px;
+        }
+      }
+
+      .AboutUssection {
+        background-color: #f9f9f9;
+      }
+
+      .AboutUssection h1 {
+        font-family: 'Roboto', sans-serif;
+        color: #183b56;
+        font-weight: 700;
+      }
+
+      .AboutUssection .card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .AboutUssection .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .AboutUssection .my-image {
+        height: 300px;
+        object-fit: cover;
+        border-bottom: 4px solid #183b56;
+      }
+
+      .AboutUssection .card-title {
+        font-weight: 700;
+        color: #183b56;
+        margin-top: 10px;
+      }
+
+      .AboutUssection .card-body {
+        background-color: #fff;
+        padding: 1.5rem;
+      }
+
+      .AboutUssection p {
+        margin-bottom: 0;
+        color: #555;
+      }
+
+      .custom-alert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #183b56;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.custom-alert.show {
+  opacity: 1;
+}
+      .complaint-section {
+    padding: 80px 20px;
+  }
+  
+  .form-control:focus {
+    border-color: #183b56;
+    box-shadow: 0 0 0 0.2rem rgba(24, 59, 86, 0.25);
+  }
+  
+  .custom-alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #183b56;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .custom-alert.show {
+    opacity: 1;
+  }
+  .social-icon {
+    width: 60px;
+    height: 60px;
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.social-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.social-link {
+    display: block;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+/* Optional: Different hover colors for different platforms */
+a[href*="twitter.com"]:hover .social-icon {
+    background: #1DA1F2;
+}
+
+a[href*="instagram.com"]:hover .social-icon {
+    background: #E1306C;
+}
+
+a[href*="facebook.com"]:hover .social-icon {
+    background: #1877F2;
+}
+
+a[href*="linkedin.com"]:hover .social-icon {
+    background: #0A66C2;
+}
+
+/* Logout Link Styling */
+.nav-link.logout-link {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    background-color: #183b56;
+    color: #fff !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 10px;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link.logout-link:hover {
+    background-color: #dc3545;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(220, 53, 69, 0.25);
+}
+
+.nav-link.logout-link:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .nav-link.logout-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        margin: 5px 0;
+    }
+}
+
+/* Optional: Add icon */
+.nav-link.logout-link::before {
+    content: '\f2f5'; /* Font Awesome logout icon */
+    font-family: 'Font Awesome 5 Free';
+    margin-right: 8px;
+    font-weight: 900;
+}
+
+/* Alternative Style Options */
+
+/* 1. Outline Version */
+.nav-link.logout-link.outline {
+    background-color: transparent;
+    border: 2px solid #183b56;
+    color: #183b56 !important;
+}
+
+.nav-link.logout-link.outline:hover {
+    background-color: #183b56;
+    color: #fff !important;
+}
+
+/* 2. Gradient Version */
+.nav-link.logout-link.gradient {
+    background: linear-gradient(135deg, #183b56 0%, #1a4b6d 100%);
+}
+
+.nav-link.logout-link.gradient:hover {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+/* 3. Floating Action Button Style */
+.nav-link.logout-link.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.nav-link.logout-link.fab::before {
+    margin: 0;
+}
+
+/* 4. Modern Minimal Style */
+.nav-link.logout-link.minimal {
+    background: transparent;
+    color: #183b56 !important;
+    border: 2px solid #183b56;
+    box-shadow: none;
+}
+
+.nav-link.logout-link.minimal:hover {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545 !important;
+    border-color: #dc3545;
+}
+
+.appliance-notification {
+  position: absolute;
+  top: -30px; /* Position above the appliance card */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #183b56;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  animation: fadeInOut 3s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+      .device-status {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #28a745;
+      }
+
+      .device-status.offline {
+        background-color: #dc3545;
+      }
+
+      .device-info {
+        font-size: 12px;
+        color: #666;
+        margin-top: 10px;
+      }
+
+      .power-consumption {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #183b56;
+      }
+
+      .power-icon {
+        color: #ffc107;
+        margin-right: 5px;
+      }
+
+      .controls {
+        margin: 15px 0;
+      }
+
+      .slider-control {
+        width: 100%;
+        margin: 10px 0;
+      }
+
+      .color-picker {
+        width: 100%;
+        height: 40px;
+        margin: 10px 0;
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+
+      .timer-control {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px 0;
+      }
+
+      .timer-input {
+        width: 60px;
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="smart home logo.jpg" alt="Logo" /></a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ml-auto text-center">
+          <li class="nav-item"><a class="nav-link" href="#sectionhome">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#AboutUssection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#followUsSection">Follow Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#complaintsection">Complaint Box</a></li>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sectionhome" id="sectionhome" style="padding: 60px 20px; background-color: #f7f9fc;">
+    <div class="container" style="max-width: 1200px; margin: auto;">
+      <div class="row">
+        <div class="col-12">
+          <h1 style="color: #183b56; font-family: 'Roboto', sans-serif; font-size: 36px; font-weight: 700; text-align: center; margin-top: 60px;">MY APPLIANCES</h1>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="Television.jpeg" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Television</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="0" max="100" value="50" id="tv-volume">
+              <div class="device-info">Volume: <span id="tv-volume-value">50%</span></div>
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>0.8 kWh</span>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: Just now</div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="refrigator.png" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Refrigerator</h2>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>0.8 kWh</span>
+            </div>
+            <div class="device-info">Last Updated: 10 mins ago</div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="Door lock.avif" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Door Lock</h2>
+            <div class="device-info">Status: Locked</div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Lock</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Unlock</button>
+            </div>
+            <div class="device-info">Last Updated: 15 mins ago</div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="washing machine.jpg" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Washing Machine</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="0" max="100" value="50" id="wm-spin-speed">
+              <div class="device-info">Spin Speed: <span id="wm-spin-speed-value">50%</span></div>
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>0.5 kWh</span>
+            </div>
+            <div class="timer-control">
+              <input type="number" class="timer-input" min="0" max="24" placeholder="hrs">
+              <button class="btn btn-sm btn-secondary">Set Timer</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: 20 mins ago</div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="AC.avif" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Air Conditioner</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="16" max="32" value="24" id="ac-temp">
+              <div class="device-info">Current Temperature: <span id="ac-temp-value">24°C</span></div>
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>1.5 kWh</span>
+            </div>
+            <div class="timer-control">
+              <input type="number" class="timer-input" min="0" max="24" placeholder="hrs">
+              <button class="btn btn-sm btn-secondary">Set Timer</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: Just now</div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="fan.webp" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Fan</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="1" max="5" value="3" id="fan-speed">
+              <div class="device-info">Speed: <span id="fan-speed-value">3</span></div>
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>0.3 kWh</span>
+            </div>
+            <div class="timer-control">
+              <input type="number" class="timer-input" min="0" max="24" placeholder="hrs">
+              <button class="btn btn-sm btn-secondary">Set Timer</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: 30 mins ago</div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="Oven.webp" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Oven</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="50" max="250" value="180" id="oven-temp">
+              <div class="device-info">Current Temperature: <span id="oven-temp-value">180°C</span></div>
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>2.0 kWh</span>
+            </div>
+            <div class="timer-control">
+              <input type="number" class="timer-input" min="0" max="24" placeholder="hrs">
+              <button class="btn btn-sm btn-secondary">Set Timer</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: 1 hour ago</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3" style="padding: 10px;">
+          <div class="device-card" style="position: relative; border-radius:16px; background: #ffffff; padding:20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); text-align: center;">
+            <div class="device-status"></div>
+            <img src="lights.jpeg" style="width:100%; height:163px; border-radius: 12px; object-fit: cover;" />
+            <h2 style="font-size:18px; font-weight:600; margin: 15px 0;">Smart Lights</h2>
+            <div class="controls">
+              <input type="range" class="slider-control" min="0" max="100" value="70" id="light-brightness">
+              <div class="device-info">Brightness: <span id="light-brightness-value">70%</span></div>
+              <input type="color" class="color-picker" value="#ffffff" id="light-color">
+            </div>
+            <div class="power-consumption">
+              <i class="fas fa-bolt power-icon"></i>
+              <span>0.2 kWh</span>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+              <button style="background-color: #28a745; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">On</button>
+              <button style="background-color: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Off</button>
+            </div>
+            <div class="device-info">Last Updated: 2 mins ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>      
+  <div class="AboutUssection pt-5 pb-5" id="AboutUssection">
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <h1 style="font-size: 40px;">ABOUT US</h1>
+        <h1 style="font-size: 30px;">OUR TEAM</h1>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="haswanth picture.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">Haswanth Kumar</h5>
+              <p class="fw-bold">22MIC7011</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="jay krishna picture.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">Jay Krishna</h5>
+              <p class="fw-bold">22MIS7042</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="indu picture.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">K Indu</h5>
+              <p class="fw-bold">22MIS7266</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="sri nithya sree.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">Nithya Sri</h5>
+              <p class="fw-bold">22MIC7156</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="neelima picture.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">Neelima</h5>
+              <p class="fw-bold">21MIS7132</p>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-12 col-sm-6 col-md-4 mb-4">
+          <div class="card">
+            <img src="Vineetha picture.jpg" class="my-image card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">Vineetha shiny.L</h5>
+              <p class="fw-bold">21MIC7168</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="followUssection" id="followUsSection">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="follow-us-section-heading">Follow Us</h1>
+        </div>
+        <div class="col-12">
+          <div class="d-flex flex-row justify-content-center">
+            <div class="follow-us-icon-container">
+              <i class="fab fa-twitter icon"></i>
+            </div>
+            <div class="follow-us-icon-container">
+              <i class="fab fa-instagram icon"></i>
+            </div>
+            <div class="follow-us-icon-container">
+              <i class="fab fa-facebook icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+   </div>
+</div>
+<div>
+<!-- Follow Us Section -->
+<section id="followUsSection" class="py-5 bg-light">
+  <div class="container text-center">
+      <h1 class="section-heading">Follow Us</h1>
+      <div class="row justify-content-center">
+          <!-- Twitter -->
+          <div class="col-auto mb-3">
+              <a href="https://twitter.com/YourProfile" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <img src="twitter-icon.png" alt="Twitter" class="social-icon">
+              </a>
+          </div>
+          
+          <!-- Instagram -->
+          <div class="col-auto mb-3">
+              <a href="https://instagram.com/YourProfile" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <img src="instagram-icon.png" alt="Instagram" class="social-icon">
+              </a>
+          </div>
+          
+          <!-- Facebook -->
+          <div class="col-auto mb-3">
+              <a href="https://facebook.com/YourProfile" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <img src="facebook-icon.png" alt="Facebook" class="social-icon">
+              </a>
+          </div>
+          
+          <!-- LinkedIn -->
+          <div class="col-auto mb-3">
+              <a href="https://linkedin.com/company/YourProfile" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <img src="linkedin-icon.png" alt="LinkedIn" class="social-icon">
+              </a>
+          </div>
+      </div>
+  </div>
+</section>
+</div>
+<!-- Add this section after the Follow Us section -->
+<div class="complaintsection pt-5 pb-5" id="complaintsection" style="background-color: #f7f9fc;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="complaint-card" style="background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);">
+            <h2 class="text-center mb-4" style="color: #183b56; font-weight: 700;">Submit Your Complaint</h2>
+            
+            <form id="complaintForm" onsubmit="handleSubmit(event)">
+              <div class="form-group">
+                <label for="name" style="font-weight: 600; color: #183b56;">Your Name</label>
+                <input type="text" class="form-control" id="name" required 
+                       style="border-radius: 8px; border: 1px solid #e0e0e0; padding: 12px;">
+              </div>
+  
+              <div class="form-group mt-3">
+                <label for="complaintType" style="font-weight: 600; color: #183b56;">Select Complaint</label>
+                <select class="form-control" id="complaintType" required 
+                        style="border-radius: 8px; border: 1px solid #e0e0e0; padding: 7px;">
+                  <option value="">Select Complaint Type</option>
+                  <option value="appliance">Appliance Not Working</option>
+                  <option value="connectivity">Connectivity Issues</option>
+                  <option value="account">Account Problems</option>
+                  <option value="other">Other Issues</option>
+                </select>
+              </div>
+  
+              <div class="form-group mt-3">
+                <label for="description" style="font-weight: 600; color: #183b56;">Describe your issue...</label>
+                <textarea class="form-control" id="description" rows="4" required 
+                          style="border-radius: 8px; border: 1px solid #e0e0e0; padding: 12px;"></textarea>
+              </div>
+  
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary" 
+                        style="background-color: #183b56; border: none; padding: 12px 30px; border-radius: 8px; font-weight: 600;">
+                  Submit Complaint
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Function to show notifications
+    function showNotification(deviceCard, message) {
+      const existingNotification = deviceCard.querySelector('.appliance-notification');
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+
+      const notification = document.createElement('div');
+      notification.className = 'appliance-notification';
+      notification.textContent = message;
+      deviceCard.appendChild(notification);
+
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    // Initialize all device controls when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      // Washing Machine Spin Speed Control
+      const wmSpinSpeed = document.getElementById('wm-spin-speed');
+      const wmSpinSpeedValue = document.getElementById('wm-spin-speed-value');
+      if (wmSpinSpeed && wmSpinSpeedValue) {
+        wmSpinSpeed.addEventListener('input', () => {
+          const value = wmSpinSpeed.value;
+          wmSpinSpeedValue.textContent = `${value}%`;
+          const deviceCard = wmSpinSpeed.closest('.device-card');
+          showNotification(deviceCard, `Spin Speed set to ${value}%`);
+        });
+      }
+
+      // TV Volume Control
+      const tvVolume = document.getElementById('tv-volume');
+      const tvVolumeValue = document.getElementById('tv-volume-value');
+      if (tvVolume && tvVolumeValue) {
+        tvVolume.addEventListener('input', () => {
+          const value = tvVolume.value;
+          tvVolumeValue.textContent = `${value}%`;
+          const deviceCard = tvVolume.closest('.device-card');
+          showNotification(deviceCard, `TV Volume set to ${value}%`);
+        });
+      }
+
+      // AC Temperature Control
+      const acTemp = document.getElementById('ac-temp');
+      const acTempValue = document.getElementById('ac-temp-value');
+      if (acTemp && acTempValue) {
+        acTemp.addEventListener('input', () => {
+          const value = acTemp.value;
+          acTempValue.textContent = `${value}°C`;
+          const deviceCard = acTemp.closest('.device-card');
+          showNotification(deviceCard, `AC Temperature set to ${value}°C`);
+        });
+      }
+
+      // Fan Speed Control
+      const fanSpeed = document.getElementById('fan-speed');
+      const fanSpeedValue = document.getElementById('fan-speed-value');
+      if (fanSpeed && fanSpeedValue) {
+        fanSpeed.addEventListener('input', () => {
+          const value = fanSpeed.value;
+          fanSpeedValue.textContent = value;
+          const deviceCard = fanSpeed.closest('.device-card');
+          showNotification(deviceCard, `Fan Speed set to ${value}`);
+        });
+      }
+
+      // Light Controls
+      const lightBrightness = document.getElementById('light-brightness');
+      const lightBrightnessValue = document.getElementById('light-brightness-value');
+      if (lightBrightness && lightBrightnessValue) {
+        lightBrightness.addEventListener('input', () => {
+          lightBrightnessValue.textContent = `${lightBrightness.value}%`;
+        });
+      }
+
+      const lightColor = document.getElementById('light-color');
+      if (lightColor) {
+        lightColor.addEventListener('input', (e) => {
+          const card = lightColor.closest('.device-card');
+          const img = card.querySelector('img');
+          img.style.filter = `hue-rotate(${getHueRotation(e.target.value)}deg)`;
+        });
+      }
+
+      // Oven Temperature Control
+      const ovenTemp = document.getElementById('oven-temp');
+      const ovenTempValue = document.getElementById('oven-temp-value');
+      if (ovenTemp && ovenTempValue) {
+        ovenTemp.addEventListener('input', () => {
+          const value = ovenTemp.value;
+          ovenTempValue.textContent = `${value}°C`;
+          const deviceCard = ovenTemp.closest('.device-card');
+          showNotification(deviceCard, `Oven Temperature set to ${value}°C`);
+        });
+      }
+
+      // Handle all On/Off buttons
+      const buttons = document.querySelectorAll('.device-card button');
+      buttons.forEach(button => {
+        button.addEventListener('click', (event) => {
+          const action = button.textContent.trim();
+          const deviceCard = button.closest('.device-card');
+          const deviceName = deviceCard.querySelector('h2').textContent;
+          showNotification(deviceCard, `${deviceName} is turned ${action}`);
+          event.stopPropagation();
+        });
+      });
+
+      // Handle all timer buttons
+      const timerButtons = document.querySelectorAll('.timer-control button');
+      timerButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          const timerInput = e.target.previousElementSibling;
+          const hours = timerInput.value;
+          if (hours > 0) {
+            const card = button.closest('.device-card');
+            const deviceName = card.querySelector('h2').textContent;
+            showNotification(card, `Timer set for ${deviceName}: ${hours} hour(s)`);
+          }
+        });
+      });
+
+      // Simulate random device status changes
+      setInterval(() => {
+        const statuses = document.querySelectorAll('.device-status');
+        statuses.forEach(status => {
+          if (Math.random() < 0.1) {
+            status.classList.toggle('offline');
+            const card = status.closest('.device-card');
+            const deviceName = card.querySelector('h2').textContent;
+            const isOffline = status.classList.contains('offline');
+            showNotification(card, `${deviceName} is ${isOffline ? 'offline' : 'online'}`);
+          }
+        });
+      }, 30000);
+    });
+
+    // Helper function for light color
+    function getHueRotation(hex) {
+      const r = parseInt(hex.substr(1,2), 16);
+      const g = parseInt(hex.substr(3,2), 16);
+      const b = parseInt(hex.substr(5,2), 16);
+      const hue = Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b) * 180 / Math.PI;
+      return hue;
+    }
+  </script>
+  <div class="text-center">
+    <a class="nav-link logout-link" href="login.html">Logout</a>
+</div>
+  </body>
+</html>
+
+
+
+
